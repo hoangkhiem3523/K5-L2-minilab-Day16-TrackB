@@ -1,0 +1,10 @@
+# Ignore raw media, archives, and OS/Python artifacts
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

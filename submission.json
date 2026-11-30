@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "",
+  "track": "B",
+  "status": "draft",
+  "protocol": {
+    "pool": "coco-val2017-merged-550",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "",
+      "seed": null
+    },
+    "proposed": {
+      "name": "",
+      "seed": null
+    },
+    "split_rule": "Gop 3 tap con COCO val2017 co san (coco250, coco250_calib, coco250_test), loai trung theo image_id va chi giu mau hop le quyen su dung (role=pool: 550 anh, excluded: 0 anh) truoc khi chay tim kiem.",
+    "verification_rule": "",
+    "k": null,
+    "scenario": ""
+  }
+}
