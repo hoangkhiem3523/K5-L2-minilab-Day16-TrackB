@@ -1,4 +1,6 @@
-# Ignore raw media, archives, and OS/Python artifacts
+# Ignore raw media, local image pools, archives, and OS/Python artifacts
+local_pool/
+local_pool_train2017/
 *.jpg
 *.jpeg
 *.png

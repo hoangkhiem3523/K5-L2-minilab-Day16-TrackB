@@ -4,7 +4,7 @@
   "track": "B",
   "status": "draft",
   "protocol": {
-    "pool": "coco-val2017-merged-550",
+    "pool": "coco-2017-merged-800",
     "evaluation_unit": "image",
     "baseline": {
       "name": "",
@@ -14,9 +14,9 @@
       "name": "",
       "seed": null
     },
-    "split_rule": "Gop 3 tap con COCO val2017 co san (coco250, coco250_calib, coco250_test), loai trung theo image_id va chi giu mau hop le quyen su dung (role=pool: 550 anh, excluded: 0 anh) truoc khi chay tim kiem.",
-    "verification_rule": "",
+    "split_rule": "Chot cung kho 800 anh truoc khi chay tim kiem: gom 550 anh COCO val2017 co san (coco250, coco250_calib, coco250_test) + 250 anh COCO train2017 lay mau phan tang co dinh voi seed=42 (50 person+bench+dog, 100 person+dog khong bench, 100 person+bench khong dog). Loai trung theo image_id va chi giu mau hop le quyen su dung (role=pool: 800, excluded: 0).",
+    "verification_rule": "Ảnh tĩnh phải thấy rõ đồng thời cả 3 đối tượng: người, ghế dài (bench) và chó. Người đang ngồi trên ghế dài (không tính người đứng hoặc đi ngang qua), và con chó nằm/ngồi ngay trên ghế dài cùng người, trên đùi người hoặc ở sát cạnh chân ghế dài của người đó. Loại trừ trường hợp ghế dài hoặc chó ở xa không liên quan trong khung hình.",
     "k": null,
-    "scenario": ""
+    "scenario": "Người ngồi trên ghế dài cùng với chó"
   }
 }
