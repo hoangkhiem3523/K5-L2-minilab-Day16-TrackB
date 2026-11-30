@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 16 · Đề B · Demo Tìm Tình Huống Hiếm — Nhóm 2A202603244</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --body: #334155;
+      --muted: #475569;
+      --crimson: #e11d48;
+      --crimson-dark: #be123c;
+      --teal: #0d9488;
+      --indigo: #4f46e5;
+      --amber: #d97706;
+      --emerald: #059669;
+      --slate: #334155;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 28px 64px;
+    }
+
+    /* Header — AI20K Slide Style */
+    .slide-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .category-tag {
+      display: inline-block;
+      color: var(--crimson);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .main-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .crimson-bar {
+      width: 72px;
+      height: 5px;
+      background: var(--crimson);
+      border-radius: 2px;
+      margin-top: 10px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 900px;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-soft);
+    }
+
+    .pill strong { color: var(--crimson); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .accent-crimson { border-left: 5px solid var(--crimson); }
+    .accent-teal { border-left: 5px solid var(--teal); }
+    .accent-indigo { border-left: 5px solid var(--indigo); }
+    .accent-amber { border-left: 5px solid var(--amber); }
+    .accent-emerald { border-left: 5px solid var(--emerald); }
+    .accent-slate { border-left: 5px solid var(--slate); }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .delta-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Navigation Tabs & Controls */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+
+    .filter-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--crimson-dark);
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Verification Rule Banner */
+    .rule-banner {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .rule-banner strong { color: var(--navy); }
+
+    /* Compare Grid */
+    .compare-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .col-header h2 { font-size: 18px; }
+
+    .score-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .score-pill.baseline {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .score-pill.proposed {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Sample Card */
+    .sample-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sample-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .sample-card.is-true { border-top: 4px solid var(--emerald); }
+    .sample-card.is-false { border-top: 4px solid var(--crimson); }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .box-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .status-badge.true {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .status-badge.false {
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    .diff-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(79, 70, 229, 0.92);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .sample-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sample-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .metrics-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .sample-note {
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.45;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    /* Analysis & Data Sections */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .section-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .section-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .section-card li {
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .modal-close {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      padding: 20px 22px;
+    }
+
+    .modal-img-wrap {
+      position: relative;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Live Search Panel */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 260px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--crimson);
+    }
+
+    .search-btn {
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .search-btn:hover { background: var(--crimson-dark); }
+
+    .preset-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--navy-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+
+    .live-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding: 12px 16px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--navy-soft);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-columns { grid-template-columns: 1fr; }
+      .cards-grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .section-grid { grid-template-columns: 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Slide Header -->
+    <header class="slide-header">
+      <div class="category-tag">AI20K · DAY 16 · ĐỀ B · DEMO TƯƠNG TÁC TRÊN LỚP</div>
+      <div class="title-row">
+        <div>
+          <h1 class="main-title">Tìm tình huống hiếm: “Người ngồi trên ghế dài cùng với chó”</h1>
+          <div class="crimson-bar"></div>
+        </div>
+        <div class="meta-pills">
+          <div class="pill">Nhóm: <strong class="mono">2A202603244</strong></div>
+          <div class="pill">Kho: <code class="mono">coco-2017-merged-800</code></div>
+          <div class="pill">Đơn vị: <code class="mono">image</code> · K = <strong class="mono">10</strong></div>
+        </div>
+      </div>
+      <p class="subtitle">
+        So sánh đối chứng trên cùng kho 800 ảnh tĩnh COCO 2017 giữa <strong>Baseline</strong> (YOLO11s lọc đồng xuất hiện 3 lớp <code>person + bench + dog</code>) và <strong>Proposed</strong> (OpenCLIP <code>ViT-B-32</code> kết hợp chấm điểm quan hệ không gian 2D từ YOLO11s).
+      </p>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card accent-amber">
+        <div class="kpi-label">Baseline · Precision@10</div>
+        <div class="kpi-value">
+          <span id="kpi-base-pct">50.0%</span>
+          <span class="mono" style="font-size:16px;color:var(--muted);" id="kpi-base-frac">5 / 10</span>
+        </div>
+        <div class="kpi-sub">YOLO11s lọc tên lớp (không xét vị trí)</div>
+      </div>
+      <div class="card accent-emerald">
+        <div class="kpi-label">Proposed · Precision@10</div>
+        <div class="kpi-value">
+          <span id="kpi-prop-pct">80.0%</span>
+          <span class="mono" style="font-size:16px;color:var(--muted);" id="kpi-prop-frac">8 / 10</span>
+        </div>
+        <div class="kpi-sub">OpenCLIP ViT-B-32 + YOLO11s không gian</div>
+      </div>
+      <div class="card accent-crimson">
+        <div class="kpi-label">Cải thiện so với đối chứng</div>
+        <div class="kpi-value">
+          <span id="kpi-lift">+30.0%</span>
+          <span class="delta-badge" id="kpi-lift-n">+3 ảnh đúng</span>
+        </div>
+        <div class="kpi-sub">Loại sạch 3 ca sai đứng / ghế nhựa của Baseline</div>
+      </div>
+      <div class="card accent-indigo">
+        <div class="kpi-label">Kho dữ liệu &amp; Quyền dùng</div>
+        <div class="kpi-value">
+          <span>800</span>
+          <span class="mono" style="font-size:15px;color:var(--muted);">ảnh pool</span>
+        </div>
+        <div class="kpi-sub">36 ảnh đủ 3 lớp · 100% CC 2.0 (<code>share_allowed=no</code>)</div>
+      </div>
+    </section>
+
+    <!-- Verification Rule -->
+    <div class="rule-banner">
+      <strong>Quy tắc xác minh thủ công (<code>verification_rule</code>):</strong>
+      Ảnh tĩnh phải thấy rõ đồng thời cả 3 đối tượng: <strong>người</strong>, <strong>ghế dài (<code>bench</code>)</strong> và <strong>chó</strong>.
+      Người phải <strong>đang ngồi trên ghế dài</strong> (không tính đứng, đi ngang qua hoặc ngồi ghế nhựa gác chân), và con chó nằm/ngồi ngay trên ghế dài, trên đùi hoặc sát chân ghế dài của người đó.
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="compare">So sánh song song (Top-10)</button>
+        <button class="tab-btn" data-tab="full800">Toàn kho 800 ảnh (F1 &amp; 17 ảnh sai)</button>
+        <button class="tab-btn" data-tab="live">Tìm kiếm tự do (Live Demo)</button>
+        <button class="tab-btn" data-tab="baseline">Chi tiết Baseline</button>
+        <button class="tab-btn" data-tab="proposed">Chi tiết Proposed</button>
+        <button class="tab-btn" data-tab="analysis">Phân tích lỗi &amp; Kiến trúc</button>
+        <button class="tab-btn" data-tab="data">Dữ liệu &amp; Giấy phép (800 ảnh)</button>
+      </div>
+      <div class="controls">
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-boxes" checked />
+          Hiện khung YOLO
+        </label>
+        <select id="filter-status" class="filter-select">
+          <option value="all">Lọc: Tất cả</option>
+          <option value="true">Chỉ ảnh Đúng (true)</option>
+          <option value="false">Chỉ ảnh Sai (false)</option>
+          <option value="unique">Chỉ ảnh khác biệt giữa 2 cách</option>
+        </select>
+        <button id="btn-reset-labels" class="reset-btn" title="Khôi phục nhãn verified chuẩn từ evidence/selected.csv">
+          Khôi phục nhãn chuẩn
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend" id="legend-bar">
+      <span><span class="dot" style="background:#2563eb;"></span><code>person</code> (xanh dương)</span>
+      <span><span class="dot" style="background:#059669;"></span><code>bench</code> (xanh lá)</span>
+      <span><span class="dot" style="background:#e11d48;"></span><code>dog</code> (đỏ crimson)</span>
+      <span style="margin-left:auto;color:var(--navy-soft);">
+        Mẹo demo: Nhấn vào ảnh để phóng to phân tích · Nhấn badge <strong>ĐÚNG / SAI</strong> để thử đổi nhãn trực tiếp (tự tính lại Precision@10)
+      </span>
+    </div>
+
+    <!-- TAB 1: Side-by-side Compare -->
+    <section id="tab-compare" class="compare-columns">
+      <div>
+        <div class="col-header accent-amber">
+          <div>
+            <h2>Baseline · Lọc tên lớp YOLO11s</h2>
+            <div style="font-size:12.5px;color:var(--muted);">Xếp hạng theo số lớp xuất hiện + tổng độ tự tin (không xét vị trí)</div>
+          </div>
+          <span class="score-pill baseline" id="pill-base">5/10 (50%)</span>
+        </div>
+        <div class="cards-grid-2" id="grid-compare-baseline"></div>
+      </div>
+
+      <div>
+        <div class="col-header accent-emerald">
+          <div>
+            <h2>Proposed · OpenCLIP + YOLO Không gian</h2>
+            <div style="font-size:12.5px;color:var(--muted);"><code>Score = 0.50 × CLIP<sub>norm</sub> + 0.50 × Spatial</code></div>
+          </div>
+          <span class="score-pill proposed" id="pill-prop">8/10 (80%)</span>
+        </div>
+        <div class="cards-grid-2" id="grid-compare-proposed"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1A: Full 800-Image Binary Evaluation & All 17 Baseline Errors -->
+    <section id="tab-full800" class="hidden">
+      <div class="section-card accent-indigo" style="margin-bottom:18px;overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3>Đánh giá phân loại nhị phân trên toàn bộ 800 ảnh (bỏ qua K = 10)</h3>
+          <span class="pill" style="font-size:12px;">Ground Truth: <strong>23</strong> ảnh đúng · <strong>777</strong> ảnh sai · Ngưỡng Proposed ≥ <code>0.72</code></span>
+        </div>
+        <div id="full800-metrics-table"></div>
+      </div>
+
+      <div class="section-card accent-crimson" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3>Toàn bộ 17 ảnh SAI của Baseline (trong 800 ảnh) đối chiếu với Proposed</h3>
+            <div style="font-size:13px;color:var(--muted);">Proposed sửa được <strong>11/17 ảnh sai (64.7%)</strong> của Baseline (10 FP + 1 FN), chỉ phát sinh 1 FN mới (<code>222470</code>).</div>
+          </div>
+          <select id="full800-err-filter" class="filter-select">
+            <option value="all">Hiện: Tất cả 17 ảnh sai của Baseline</option>
+            <option value="fixed">Chỉ 11 ảnh Proposed ĐÃ SỬA</option>
+            <option value="still">Chỉ 6 ảnh cả 2 model còn sai</option>
+          </select>
+        </div>
+        <div class="cards-grid-5" id="full800-error-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1B: Live Free-Text Search -->
+    <section id="tab-live" class="hidden">
+      <div class="search-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-size:19px;">Tìm kiếm tình huống bất kỳ bằng ngôn ngữ tự nhiên (800 ảnh)</h2>
+          <span class="pill" style="font-size:12px;">OpenCLIP <code>ViT-B-32</code> · Live Search</span>
+        </div>
+        <div class="search-row">
+          <input
+            type="text"
+            id="live-query-input"
+            class="search-input"
+            placeholder="Nhập mô tả tiếng Anh (vd: a person standing next to a car, a dog playing on grass...)"
+            value="a person standing next to a car"
+          />
+          <select id="live-k-select" class="filter-select">
+            <option value="5">Top 5</option>
+            <option value="10" selected>Top 10</option>
+            <option value="15">Top 15</option>
+            <option value="20">Top 20</option>
+          </select>
+          <button id="live-search-btn" class="search-btn">Tìm trên 800 ảnh</button>
+        </div>
+        <div class="preset-chips">
+          <button class="chip-btn" data-q="a person sitting on a bench with a dog">a person sitting on a bench with a dog</button>
+          <button class="chip-btn" data-q="a person standing next to a car">a person standing next to a car</button>
+          <button class="chip-btn" data-q="a dog playing on green grass">a dog playing on green grass</button>
+          <button class="chip-btn" data-q="a person riding a bicycle on the street">a person riding a bicycle on the street</button>
+          <button class="chip-btn" data-q="a cat sitting indoors">a cat sitting indoors</button>
+          <button class="chip-btn" data-q="people eating food at a table">people eating food at a table</button>
+          <button class="chip-btn" data-q="a dog lying alone on a park bench">a dog lying alone on a park bench</button>
+        </div>
+        <div class="live-meta">
+          <span>Gợi ý: OpenCLIP hiểu tiếng Anh chính xác nhất — cả lớp có thể đọc bất kỳ tình huống nào để kiểm tra trực tiếp.</span>
+          <span id="live-status" class="mono">Sẵn sàng</span>
+        </div>
+      </div>
+      <div class="cards-grid-5" id="grid-live-results"></div>
+    </section>
+
+    <!-- TAB 2: Baseline Only -->
+    <section id="tab-baseline" class="hidden">
+      <div class="col-header accent-amber" style="margin-bottom:16px;">
+        <div>
+          <h2>Top-10 Baseline (YOLO11s Class Co-occurrence)</h2>
+          <div style="font-size:13px;color:var(--muted);">Chỉ kiểm tra <code>person</code>, <code>bench</code>, <code>dog</code> cùng có trong ảnh với <code>conf ≥ 0.25</code>.</div>
+        </div>
+        <span class="score-pill baseline" id="pill-base-2">5/10 (50%)</span>
+      </div>
+      <div class="cards-grid-5" id="grid-only-baseline"></div>
+    </section>
+
+    <!-- TAB 3: Proposed Only -->
+    <section id="tab-proposed" class="hidden">
+      <div class="col-header accent-emerald" style="margin-bottom:16px;">
+        <div>
+          <h2>Top-10 Proposed (OpenCLIP ViT-B-32 + YOLO11s Spatial Relation)</h2>
+          <div style="font-size:13px;color:var(--muted);">Kết hợp 3 câu mô tả ngôn ngữ tự nhiên với điểm chồng lấn <code>person–bench</code> và khoảng cách gần <code>dog–(person, bench)</code>.</div>
+        </div>
+        <span class="score-pill proposed" id="pill-prop-2">8/10 (80%)</span>
+      </div>
+      <div class="cards-grid-5" id="grid-only-proposed"></div>
+    </section>
+
+    <!-- TAB 4: Error Analysis & Architecture -->
+    <section id="tab-analysis" class="hidden">
+      <!-- Detailed Metrics Table -->
+      <div class="section-card accent-indigo" style="margin-bottom:18px;overflow-x:auto;">
+        <h3>Bảng 1 · So sánh chi tiết các chỉ số đánh giá (Baseline vs Proposed trên kho 800 ảnh, K = 10)</h3>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 12px;">
+          <code>Recall<sub>pooled</sub>@10</code> và <code>F1<sub>pooled</sub>@10</code> được tính trên tập hợp nhất <strong>13 ảnh</strong> đã xác minh thủ công của Top-10 hai phương pháp (gồm <strong>8 mẫu dương</strong> và <strong>5 mẫu âm</strong> theo chuẩn TREC pooling).
+        </p>
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#ffffff;border:1px solid var(--border);">
+          <thead>
+            <tr style="background:var(--surface-alt);text-align:left;color:var(--navy);">
+              <th style="padding:10px 12px;border-bottom:2px solid var(--border);">Chỉ số đánh giá</th>
+              <th style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:center;">Baseline (YOLO lọc lớp)</th>
+              <th style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:center;">Proposed (CLIP + YOLO không gian)</th>
+              <th style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:center;">Chênh lệch (Δ)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">TP@10 (Số ảnh đúng)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">5</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">8</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+3</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">FP@10 (Số ảnh sai)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);">5</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">2</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">-3 (-60% lỗi)</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">FN<sub>pooled</sub>@10 (Bỏ sót trong 8 mẫu đúng)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">3</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">0</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">-3</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">Precision@5</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">40.0% (2/5)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;">60.0% (3/5)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+20.0%</td></tr>
+            <tr style="background:#f8fafc;"><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:700;">Precision@10</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;">50.0% (5/10)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">80.0% (8/10)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+30.0%</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">Error Rate@10 (Tỷ lệ sai)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);">50.0%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">20.0%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">-30.0%</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">Recall<sub>pooled</sub>@10</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">62.5% (5/8)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">100.0% (8/8)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+37.5%</td></tr>
+            <tr style="background:#ecfdf5;"><td style="padding:9px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:800;color:var(--navy);">F1-score (F1<sub>pooled</sub>@10)</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;">55.6%</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:800;color:var(--emerald);">88.9%</td><td style="padding:9px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:800;">+33.3%</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">AP@10 (Average Precision@10)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">29.1%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">80.7%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+51.6%</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:600;">NDCG@10 (Chất lượng xếp hạng)</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">49.5%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">92.5%</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">+43.0%</td></tr>
+            <tr><td style="padding:8px 12px;font-family:Inter,sans-serif;font-weight:600;">MRR (Hạng ảnh đúng đầu tiên)</td><td style="padding:8px 12px;text-align:center;">0.500 (#2)</td><td style="padding:8px 12px;text-align:center;font-weight:700;color:var(--emerald);">1.000 (#1)</td><td style="padding:8px 12px;text-align:center;color:var(--emerald);font-weight:700;">+0.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Error-by-Error Comparison Table -->
+      <div class="section-card accent-crimson" style="margin-bottom:18px;overflow-x:auto;">
+        <h3>Bảng 2 · So sánh chi tiết từng ảnh SAI (FP) giữa Baseline và Proposed</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;background:#ffffff;border:1px solid var(--border);margin-top:10px;">
+          <thead>
+            <tr style="background:var(--surface-alt);text-align:left;color:var(--navy);">
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);">Mã ảnh (<code>sample_id</code>)</th>
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);text-align:center;">Hạng Baseline</th>
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);text-align:center;">Hạng Proposed</th>
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);">Loại lỗi</th>
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);">Thông số (Baseline → Proposed)</th>
+              <th style="padding:9px 10px;border-bottom:2px solid var(--border);">Trạng thái xử lý</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);font-weight:700;">coco-train-000000360045</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);font-weight:700;">#1 (FP)</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">#15 (Loại)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);">Ngồi ghế nhựa, chỉ gác chân lên ghế dài</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);">sum=2.832 → prop=0.809 (clip=0.293, sp=0.860)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--emerald);font-weight:700;">Đã loại (-14 bậc)</td>
+            </tr>
+            <tr>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);font-weight:700;">coco-train-000000435414</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);font-weight:700;">#3 (FP)</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">#35 (Loại)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);">Người đứng, ghế dài trống ở góc xa</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);">sum=2.746 → prop=0.586 (clip=0.284, sp=0.443)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--emerald);font-weight:700;">Đã loại (-32 bậc)</td>
+            </tr>
+            <tr>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);font-weight:700;">coco-train-000000329661</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);font-weight:700;">#4 (FP)</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--emerald);font-weight:700;">#30 (Loại)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);">Người đứng cạnh bàn/ghế, không ngồi</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);">sum=2.699 → prop=0.650 (clip=0.278, sp=0.588)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--emerald);font-weight:700;">Đã loại (-26 bậc)</td>
+            </tr>
+            <tr style="background:#fff1f2;">
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);font-weight:700;">coco-train-000000350299</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);font-weight:700;">#9 (FP)</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;color:var(--crimson);font-weight:700;">#3 (FP)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);">Chồng lấn 2D hậu cảnh (người đi sau ghế)</td>
+              <td class="mono" style="padding:8px 10px;border-bottom:1px solid var(--border);">sum=2.626 → prop=0.914 (clip=0.336, sp=0.923)</td>
+              <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--crimson);font-weight:700;">Còn lỗi (giới hạn 2D)</td>
+            </tr>
+            <tr style="background:#fff1f2;">
+              <td class="mono" style="padding:8px 10px;font-weight:700;">coco-train-000000186000</td>
+              <td class="mono" style="padding:8px 10px;text-align:center;color:var(--crimson);font-weight:700;">#6 (FP)</td>
+              <td class="mono" style="padding:8px 10px;text-align:center;color:var(--crimson);font-weight:700;">#5 (FP)</td>
+              <td style="padding:8px 10px;">Chồng lấn 2D hậu cảnh (người đứng sau ghế)</td>
+              <td class="mono" style="padding:8px 10px;">sum=2.668 → prop=0.875 (clip=0.315, sp=0.914)</td>
+              <td style="padding:8px 10px;color:var(--crimson);font-weight:700;">Còn lỗi (giới hạn 2D)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-grid">
+        <div class="section-card accent-amber">
+          <h3>Bảng 3 · Kiểm chứng tách biến (Ablation Study 4 mô hình)</h3>
+          <ul>
+            <li><strong>1. Baseline (YOLO lọc lớp):</strong> <code>P@5 = 40%</code> · <code>P@10 = 50% (5/10)</code></li>
+            <li><strong>2. CLIP thuần (1.0 CLIP):</strong> <code>P@5 = 60%</code> · <code>P@10 = 40% (4/10)</code> — yếu nhất (dính cả ảnh <code>246575</code> không có người).</li>
+            <li><strong>3. YOLO Spatial thuần (1.0 Spatial):</strong> <code>P@5 = 100%</code> · <code>P@10 = 80% (8/10)</code> — đầu bảng sạch nhất.</li>
+            <li><strong>4. Proposed (0.5 CLIP + 0.5 Spatial):</strong> <code>P@5 = 60%</code> · <code>P@10 = 80% (8/10)</code> — cùng 8/10 và mở rộng được sang tìm kiếm ngôn ngữ tự do.</li>
+          </ul>
+        </div>
+
+        <div class="section-card accent-teal">
+          <h3>3 Ảnh đúng mới được Proposed kéo vào Top-10 (giảm FN: 3 → 0)</h3>
+          <ul>
+            <li><strong><code>coco-train-000000058666</code> (ĐÚNG):</strong> Baseline <code>#24</code> → Proposed <strong><code>#7</code> (+17 bậc)</strong>.</li>
+            <li><strong><code>coco-train-000000434992</code> (ĐÚNG):</strong> Baseline <code>#22</code> → Proposed <strong><code>#9</code> (+13 bậc)</strong>.</li>
+            <li><strong><code>coco-train-000000091612</code> (ĐÚNG):</strong> Baseline <code>#12</code> → Proposed <strong><code>#10</code> (+2 bậc)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Data & Licenses -->
+    <section id="tab-data" class="hidden">
+      <div class="section-grid">
+        <div class="section-card accent-slate">
+          <h3>Cấu trúc kho dữ liệu (<code>coco-2017-merged-800</code>)</h3>
+          <ul>
+            <li><strong>Tổng số mẫu:</strong> <code>800</code> ảnh (<code>role = pool: 800</code>, <code>excluded: 0</code>), chốt cứng trước khi chạy tìm kiếm.</li>
+            <li><strong>550 ảnh COCO val2017:</strong> Gộp từ <code>coco250</code>, <code>coco250_calib</code>, <code>coco250_test</code> và loại trùng theo <code>image_id</code>.</li>
+            <li><strong>250 ảnh COCO train2017 (<code>seed = 42</code>):</strong> Lấy mẫu phân tầng cố định gồm <code>50</code> ảnh <code>person+bench+dog</code>, <code>100</code> ảnh <code>person+dog</code> (không <code>bench</code>), và <code>100</code> ảnh <code>person+bench</code> (không <code>dog</code>).</li>
+            <li><strong>Tuân thủ bản quyền:</strong> <code>rights_status = allowed</code> (800/800), <code>approved_use = lab</code>, <code>share_allowed = no</code> (800/800) → chỉ lưu ảnh cục bộ trong <code>data_images/</code> (đã chặn bởi <code>.gitignore</code>), không tải lên git.</li>
+          </ul>
+        </div>
+
+        <div class="section-card accent-crimson">
+          <h3>Phân bố 6 giấy phép Creative Commons 2.0 (800 ảnh)</h3>
+          <div id="license-bars" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Lưu ý học thuật: Ảnh tĩnh chỉ xác minh quan hệ không gian và tư thế tại thời điểm chụp, không đủ để kết luận hành vi kéo dài theo thời gian.
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="category-tag" style="margin-bottom:2px;" id="modal-tag">CHI TIẾT MẪU</span>
+          <h3 id="modal-title" class="mono">sample_id</h3>
+        </div>
+        <button class="modal-close" id="modal-close">Đóng (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-img-wrap" id="modal-img-wrap">
+          <img id="modal-img" src="" alt="" />
+          <svg class="box-svg" id="modal-svg"></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card accent-slate" style="padding:14px;">
+            <div class="kpi-label">Kết quả xác minh thủ công</div>
+            <div id="modal-verified-box" style="margin-top:6px;"></div>
+            <p id="modal-note" style="margin:10px 0 0;font-size:14px;color:var(--body);"></p>
+          </div>
+          <div class="card accent-indigo" style="padding:14px;">
+            <div class="kpi-label">Điểm số mô hình</div>
+            <div id="modal-scores" class="mono" style="font-size:13px;line-height:1.7;margin-top:4px;"></div>
+          </div>
+          <div class="card accent-teal" style="padding:14px;">
+            <div class="kpi-label">Nguồn &amp; Giấy phép</div>
+            <div id="modal-license" style="font-size:12.5px;color:var(--muted);margin-top:4px;word-break:break-word;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_NOTES = {
+      'coco-train-000000360045': 'SAI: Người ngồi trên ghế nhựa trắng, chỉ gác chân lên ghế dài xanh; chó nằm dưới cỏ. Baseline bị đánh lừa vì đủ 3 lớp với confidence cao.',
+      'coco-train-000000201969': 'ĐÚNG: Người lớn tuổi ngồi trên ghế dài công viên bên phải khung hình, có chó lông vàng ở ngay sát ghế cùng nhóm.',
+      'coco-train-000000435414': 'SAI: Người đàn ông đang đứng cạnh 2 con chó; ghế dài trống ở xa bên trái khung hình.',
+      'coco-train-000000329661': 'SAI: Người đang đứng cạnh bàn/ghế công viên cùng chó, không ngồi trên ghế dài.',
+      'coco-train-000000004219': 'ĐÚNG (Ca chuẩn mực): Thanh niên ngồi trên ghế dài công viên với chú chó Becgie ngồi ngay sát bên cạnh trên ghế.',
+      'coco-train-000000186000': 'SAI (Lỗi chồng lấn 2D): Chó chạy trên ghế dài lục giác quanh cây; người đứng phía sau ghế nên hộp 2D chồng lấn.',
+      'coco-train-000000545181': 'ĐÚNG: Cậu bé ngồi trên ghế dài gỗ, chú chó lông vàng nằm/đứng ngay sát góc chân ghế.',
+      'coco-train-000000209731': 'ĐÚNG (Ca chuẩn mực): Người phụ nữ ngồi trên ghế dài màu xanh và ôm chú chó ngay trên đùi.',
+      'coco-train-000000350299': 'SAI (Lỗi chiều sâu 2D): Chó nằm một mình trên ghế dài; 2 người đi bộ ở hậu cảnh bị chiếu chồng lên ghế trên ảnh 2D.',
+      'coco-train-000000420402': 'ĐÚNG: Người đàn ông ngồi trên ghế dài công viên, chú chó nâu ngồi ngay sát trước chân ghế.',
+      'coco-train-000000058666': 'ĐÚNG: Người phụ nữ ngồi trên ghế dài công viên với chú chó nhỏ ngay sát chân ghế (Proposed đẩy lên #7).',
+      'coco-train-000000434992': 'ĐÚNG: Người đàn ông ngồi trên ghế dài tối màu với chú chó nhỏ ngồi ngay cạnh trên ghế (Proposed đẩy lên #9).',
+      'coco-train-000000091612': 'ĐÚNG: Người phụ nữ ngồi trên ghế gỗ vuốt ve chú chó lớn dựa sát chân (Proposed đẩy lên #10).'
+    };
+
+    const LICENSES = [
+      { name: 'CC BY-NC-SA 2.0', count: 231, color: '#e11d48' },
+      { name: 'CC BY-NC-ND 2.0', count: 214, color: '#4f46e5' },
+      { name: 'CC BY 2.0', count: 123, color: '#0d9488' },
+      { name: 'CC BY-NC 2.0', count: 120, color: '#d97706' },
+      { name: 'CC BY-SA 2.0', count: 66, color: '#059669' },
+      { name: 'CC BY-ND 2.0', count: 46, color: '#334155' }
+    ];
+
+    let retrievalData = null;
+    let defaultVerified = {};
+    let currentVerified = {};
+
+    function parseSelectedCsv(text) {
+      const lines = text.trim().split(/\r?\n/).slice(1);
+      const map = {};
+      for (const line of lines) {
+        const [method, rank, sample_id, verified] = line.split(',');
+        if (sample_id) map[sample_id.trim()] = verified.trim() === 'true';
+      }
+      return map;
+    }
+
+    function buildBoxesSvg(item, showBoxes) {
+      if (!showBoxes || !item.boxes || !item.img_size) return '';
+      const [w, h] = item.img_size;
+      const colors = { person: '#2563eb', bench: '#059669', dog: '#e11d48' };
+      let shapes = '';
+      for (const cls of ['bench', 'person', 'dog']) {
+        const list = item.boxes[cls] || [];
+        for (const [box, conf] of list) {
+          if (conf < 0.25) continue;
+          const [x1, y1, x2, y2] = box;
+          const bw = Math.max(1, x2 - x1);
+          const bh = Math.max(1, y2 - y1);
+          const stroke = Math.max(2, Math.round(Math.min(w, h) * 0.006));
+          shapes += `<rect x="${x1}" y="${y1}" width="${bw}" height="${bh}" fill="none" stroke="${colors[cls]}" stroke-width="${stroke}" rx="3" />`;
+        }
+      }
+      return `<svg class="box-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${shapes}</svg>`;
+    }
+
+    function getOverlapSet() {
+      const bIds = new Set(retrievalData.baseline_top_k.map(x => x.sample_id));
+      const pIds = new Set(retrievalData.proposed_top_k.map(x => x.sample_id));
+      return { bIds, pIds };
+    }
+
+    function createCard(item, rank, method, showBoxes, otherSet) {
+      const isTrue = !!currentVerified[item.sample_id];
+      const isUnique = !otherSet.has(item.sample_id);
+      const card = document.createElement('div');
+      card.className = `sample-card ${isTrue ? 'is-true' : 'is-false'}`;
+
+      const metrics = method === 'baseline'
+        ? `cls=${item.n_classes} · sum=${item.baseline_sum.toFixed(2)} (p=${item.p_max.toFixed(2)} b=${item.b_max.toFixed(2)} d=${item.d_max.toFixed(2)})`
+        : `score=${item.proposed_score.toFixed(3)} · CLIP=${item.clip_raw.toFixed(3)} · Spatial=${item.spatial_score.toFixed(3)}`;
+
+      const diffLabel = isUnique
+        ? (method === 'baseline' ? 'Bị Proposed loại' : 'Mới vào Top-10')
+        : '';
+
+      card.innerHTML = `
+        <div class="img-wrap">
+          <img src="data_images/${item.sample_id}.jpg" alt="${item.sample_id}" loading="lazy" />
+          ${buildBoxesSvg(item, showBoxes)}
+          <span class="rank-badge">#${rank}</span>
+          <span class="status-badge ${isTrue ? 'true' : 'false'}" data-toggle-sid="${item.sample_id}" title="Nhấn để thử đổi nhãn Đúng/Sai">
+            ${isTrue ? 'ĐÚNG' : 'SAI'}
+          </span>
+          ${diffLabel ? `<span class="diff-badge">${diffLabel}</span>` : ''}
+        </div>
+        <div class="sample-body">
+          <div class="sample-id">${item.sample_id}</div>
+          <div class="metrics-line">${metrics}</div>
+          <div class="sample-note">${SAMPLE_NOTES[item.sample_id] || ''}</div>
+        </div>
+      `;
+
+      card.querySelector('.img-wrap').addEventListener('click', (e) => {
+        if (e.target.dataset.toggleSid) {
+          e.stopPropagation();
+          const sid = e.target.dataset.toggleSid;
+          currentVerified[sid] = !currentVerified[sid];
+          renderAll();
+          return;
+        }
+        openModal(item, rank, method);
+      });
+
+      return card;
+    }
+
+    function updateKPIs() {
+      const bTrue = retrievalData.baseline_top_k.filter(x => currentVerified[x.sample_id]).length;
+      const pTrue = retrievalData.proposed_top_k.filter(x => currentVerified[x.sample_id]).length;
+      const k = retrievalData.k;
+      const bPct = (100 * bTrue / k).toFixed(1);
+      const pPct = (100 * pTrue / k).toFixed(1);
+      const lift = (100 * (pTrue - bTrue) / k).toFixed(1);
+      const diffN = pTrue - bTrue;
+
+      document.getElementById('kpi-base-pct').textContent = `${bPct}%`;
+      document.getElementById('kpi-base-frac').textContent = `${bTrue} / ${k}`;
+      document.getElementById('kpi-prop-pct').textContent = `${pPct}%`;
+      document.getElementById('kpi-prop-frac').textContent = `${pTrue} / ${k}`;
+      document.getElementById('kpi-lift').textContent = `${diffN >= 0 ? '+' : ''}${lift}%`;
+      document.getElementById('kpi-lift-n').textContent = `${diffN >= 0 ? '+' : ''}${diffN} ảnh đúng`;
+
+      const bText = `${bTrue}/${k} (${Math.round(100 * bTrue / k)}%)`;
+      const pText = `${pTrue}/${k} (${Math.round(100 * pTrue / k)}%)`;
+      document.getElementById('pill-base').textContent = bText;
+      document.getElementById('pill-base-2').textContent = bText;
+      document.getElementById('pill-prop').textContent = pText;
+      document.getElementById('pill-prop-2').textContent = pText;
+    }
+
+    function passesFilter(item, filter, otherSet) {
+      const isTrue = !!currentVerified[item.sample_id];
+      if (filter === 'true') return isTrue;
+      if (filter === 'false') return !isTrue;
+      if (filter === 'unique') return !otherSet.has(item.sample_id);
+      return true;
+    }
+
+    function renderGrid(containerId, items, method, showBoxes, filter, otherSet) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      items.forEach((item, idx) => {
+        if (!passesFilter(item, filter, otherSet)) return;
+        el.appendChild(createCard(item, idx + 1, method, showBoxes, otherSet));
+      });
+    }
+
+    function renderAll() {
+      if (!retrievalData) return;
+      const showBoxes = document.getElementById('toggle-boxes').checked;
+      const filter = document.getElementById('filter-status').value;
+      const { bIds, pIds } = getOverlapSet();
+
+      updateKPIs();
+      renderGrid('grid-compare-baseline', retrievalData.baseline_top_k, 'baseline', showBoxes, filter, pIds);
+      renderGrid('grid-compare-proposed', retrievalData.proposed_top_k, 'proposed', showBoxes, filter, bIds);
+      renderGrid('grid-only-baseline', retrievalData.baseline_top_k, 'baseline', showBoxes, filter, pIds);
+      renderGrid('grid-only-proposed', retrievalData.proposed_top_k, 'proposed', showBoxes, filter, bIds);
+    }
+
+    function openModal(item, rank, method) {
+      const showBoxes = document.getElementById('toggle-boxes').checked;
+      const isTrue = !!currentVerified[item.sample_id];
+      document.getElementById('modal-tag').textContent = `${method.toUpperCase()} · HẠNG #${rank}`;
+      document.getElementById('modal-title').textContent = item.sample_id;
+      document.getElementById('modal-img').src = `data_images/${item.sample_id}.jpg`;
+
+      const svgEl = document.getElementById('modal-svg');
+      const [w, h] = item.img_size;
+      svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      if (showBoxes && item.boxes) {
+        const colors = { person: '#2563eb', bench: '#059669', dog: '#e11d48' };
+        let inner = '';
+        for (const cls of ['bench', 'person', 'dog']) {
+          for (const [box, conf] of (item.boxes[cls] || [])) {
+            if (conf < 0.25) continue;
+            const [x1, y1, x2, y2] = box;
+            const stroke = Math.max(2, Math.round(Math.min(w, h) * 0.006));
+            inner += `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="none" stroke="${colors[cls]}" stroke-width="${stroke}" rx="3" />`;
+          }
+        }
+        svgEl.innerHTML = inner;
+      } else {
+        svgEl.innerHTML = '';
+      }
+
+      document.getElementById('modal-verified-box').innerHTML = isTrue
+        ? `<span class="score-pill proposed">verified = true (ĐÚNG tình huống)</span>`
+        : `<span class="score-pill" style="background:#ffe4e6;color:#be123c;border:1px solid #fecdd3;">verified = false (SAI tình huống)</span>`;
+
+      document.getElementById('modal-note').textContent = SAMPLE_NOTES[item.sample_id] || '';
+      document.getElementById('modal-scores').innerHTML = `
+        YOLO Baseline sum: <strong>${item.baseline_sum.toFixed(3)}</strong> (p=${item.p_max.toFixed(2)}, b=${item.b_max.toFixed(2)}, d=${item.d_max.toFixed(2)})<br/>
+        OpenCLIP cosine: <strong>${item.clip_raw.toFixed(4)}</strong> (norm=${item.clip_norm.toFixed(3)})<br/>
+        Spatial score: <strong>${item.spatial_score.toFixed(4)}</strong> (${item.spatial_info.mode})<br/>
+        Proposed final: <strong>${item.proposed_score.toFixed(4)}</strong>
+      `;
+      document.getElementById('modal-license').innerHTML = `
+        <strong>Nguồn:</strong> ${item.source_name}<br/>
+        <strong>Giấy phép:</strong> ${item.license_ref}<br/>
+        <strong>URL gốc:</strong> <a href="${item.source_url}" target="_blank" style="color:var(--indigo);">${item.source_url}</a>
+      `;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function renderLicenses() {
+      const el = document.getElementById('license-bars');
+      el.innerHTML = LICENSES.map(l => {
+        const pct = ((100 * l.count) / 800).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${l.name}</span>
+              <span class="mono">${l.count} ảnh (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;background:${l.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['compare', 'full800', 'live', 'baseline', 'proposed', 'analysis', 'data'].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+        document.getElementById('legend-bar').classList.toggle('hidden', ['analysis', 'data', 'live', 'full800'].includes(target));
+        if (target === 'live' && !document.getElementById('grid-live-results').children.length) {
+          runLiveSearch();
+        }
+      });
+    });
+
+    let full800Data = null;
+    function renderFull800() {
+      if (!full800Data) return;
+      const b = full800Data.baseline_metrics;
+      const p = full800Data.proposed_metrics;
+      const rows = [
+        ['TP (Dự đoán đúng tình huống)', b.TP, p.TP, `${p.TP - b.TP >= 0 ? '+' : ''}${p.TP - b.TP}`, false],
+        ['FP (Báo nhầm — ảnh sai)', b.FP, p.FP, `${p.FP - b.FP} (-66.7% FP)`, false],
+        ['FN (Bỏ sót ảnh đúng)', b.FN, p.FN, `${p.FN - b.FN}`, false],
+        ['TN (Loại đúng ảnh âm)', b.TN, p.TN, `+${p.TN - b.TN}`, false],
+        ['Tổng số ảnh sai (FP + FN)', b.FP + b.FN, p.FP + p.FN, `${(p.FP + p.FN) - (b.FP + b.FN)} (-58.8% lỗi)`, true],
+        ['Precision (%)', `${b.Precision.toFixed(2)}%`, `${p.Precision.toFixed(2)}%`, `+${(p.Precision - b.Precision).toFixed(2)}%`, false],
+        ['Recall (%)', `${b.Recall.toFixed(2)}%`, `${p.Recall.toFixed(2)}%`, `${(p.Recall - b.Recall) >= 0 ? '+' : ''}${(p.Recall - b.Recall).toFixed(2)}%`, false],
+        ['F1-score (%)', `${b.F1.toFixed(2)}%`, `${p.F1.toFixed(2)}%`, `+${(p.F1 - b.F1).toFixed(2)}%`, true],
+        ['Accuracy trên 800 ảnh (%)', `${b.Accuracy.toFixed(2)}%`, `${p.Accuracy.toFixed(2)}%`, `+${(p.Accuracy - b.Accuracy).toFixed(2)}%`, false],
+        ['Specificity (%)', `${b.Specificity.toFixed(2)}%`, `${p.Specificity.toFixed(2)}%`, `+${(p.Specificity - b.Specificity).toFixed(2)}%`, false],
+        ['FPR — Tỷ lệ báo động giả (%)', `${b.FPR.toFixed(2)}%`, `${p.FPR.toFixed(2)}%`, `${(p.FPR - b.FPR).toFixed(2)}% (giảm 3×)`, false],
+      ];
+      document.getElementById('full800-metrics-table').innerHTML = `
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#ffffff;border:1px solid var(--border);">
+          <thead>
+            <tr style="background:var(--surface-alt);text-align:left;color:var(--navy);">
+              <th style="padding:9px 12px;border-bottom:2px solid var(--border);">Thông số đánh giá (toàn kho 800 ảnh)</th>
+              <th style="padding:9px 12px;border-bottom:2px solid var(--border);text-align:center;">Baseline (YOLO 3 lớp, conf ≥ 0.25)</th>
+              <th style="padding:9px 12px;border-bottom:2px solid var(--border);text-align:center;">Proposed (CLIP + Spatial ≥ 0.72)</th>
+              <th style="padding:9px 12px;border-bottom:2px solid var(--border);text-align:center;">Chênh lệch (Δ)</th>
+            </tr>
+          </thead>
+          <tbody class="mono">
+            ${rows.map(([lbl, bv, pv, dv, hi]) => `
+              <tr style="${hi ? 'background:#ecfdf5;' : ''}">
+                <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:Inter,sans-serif;font-weight:${hi ? 800 : 600};color:var(--navy);">${lbl}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;">${bv}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">${pv}</td>
+                <td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--emerald);">${dv}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      renderFull800Errors();
+    }
+
+    function renderFull800Errors() {
+      if (!full800Data) return;
+      const filter = document.getElementById('full800-err-filter').value;
+      const grid = document.getElementById('full800-error-grid');
+      grid.innerHTML = '';
+      const list = full800Data.baseline_errors.filter(e => {
+        if (filter === 'fixed') return e.fixed_by_proposed;
+        if (filter === 'still') return !e.fixed_by_proposed;
+        return true;
+      });
+      list.forEach((e, idx) => {
+        const card = document.createElement('div');
+        card.className = `sample-card ${e.fixed_by_proposed ? 'is-true' : 'is-false'}`;
+        card.innerHTML = `
+          <div class="img-wrap">
+            <img src="data_images/${e.sid}.jpg" alt="${e.sid}" loading="lazy" />
+            <span class="rank-badge">${e.err_type.split(' ')[0]}</span>
+            <span class="status-badge ${e.fixed_by_proposed ? 'true' : 'false'}">
+              ${e.fixed_by_proposed ? 'PROPOSED ĐÃ SỬA' : 'CẢ 2 CÒN SAI'}
+            </span>
+          </div>
+          <div class="sample-body">
+            <div class="sample-id">${e.sid}</div>
+            <div class="metrics-line">Base: ${e.b_pred ? 'Dương' : 'Âm'} (sum=${e.b_sum.toFixed(2)})<br/>Prop: ${e.p_pred ? 'Dương' : 'Âm'} (score=${e.prop.toFixed(3)})</div>
+            <div class="sample-note" style="font-size:12px;">GT: <strong>${e.gt ? 'ĐÚNG tình huống' : 'SAI tình huống'}</strong> · clip=${e.clip.toFixed(2)}, sp=${e.sp.toFixed(2)}</div>
+          </div>
+        `;
+        card.querySelector('.img-wrap').addEventListener('click', () => {
+          document.getElementById('modal-tag').textContent = `ẢNH SAI BASELINE · ${e.err_type.toUpperCase()}`;
+          document.getElementById('modal-title').textContent = e.sid;
+          document.getElementById('modal-img').src = `data_images/${e.sid}.jpg`;
+          document.getElementById('modal-svg').innerHTML = '';
+          document.getElementById('modal-verified-box').innerHTML = e.fixed_by_proposed
+            ? `<span class="score-pill proposed">Proposed ĐÃ SỬA ĐÚNG (GT=${e.gt ? 'Đúng' : 'Sai'})</span>`
+            : `<span class="score-pill" style="background:#ffe4e6;color:#be123c;border:1px solid #fecdd3;">Cả 2 model vẫn sai (GT=${e.gt ? 'Đúng' : 'Sai'})</span>`;
+          document.getElementById('modal-note').textContent = SAMPLE_NOTES[e.sid] || `Baseline dự đoán ${e.b_pred ? 'Dương' : 'Âm'} (sai với GT=${e.gt ? 'Đúng' : 'Sai'}). Proposed chấm score=${e.prop.toFixed(3)} (ngưỡng 0.72) → dự đoán ${e.p_pred ? 'Dương' : 'Âm'}.`;
+          document.getElementById('modal-scores').innerHTML = `Baseline: <strong>${e.b_pred ? 'Positive' : 'Negative'}</strong> (sum=${e.b_sum.toFixed(3)})<br/>Proposed: <strong>${e.p_pred ? 'Positive' : 'Negative'}</strong> (score=${e.prop.toFixed(4)})<br/>CLIP=${e.clip.toFixed(4)} · Spatial=${e.sp.toFixed(4)}`;
+          document.getElementById('modal-license').innerHTML = `Mẫu thuộc kho <code>coco-2017-merged-800</code>.`;
+          document.getElementById('modal').classList.add('open');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('full800-err-filter').addEventListener('change', renderFull800Errors);
+
+    async function runLiveSearch() {
+      const q = document.getElementById('live-query-input').value.trim();
+      const k = document.getElementById('live-k-select').value;
+      const statusEl = document.getElementById('live-status');
+      const gridEl = document.getElementById('grid-live-results');
+      if (!q) return;
+      statusEl.textContent = 'Đang tìm kiếm...';
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&k=${encodeURIComponent(k)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Search failed');
+        statusEl.textContent = `Tìm thấy Top-${data.k} / ${data.pool_size} ảnh trong ${data.elapsed_ms} ms`;
+        gridEl.innerHTML = '';
+        data.results.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'sample-card';
+          card.style.borderTop = '4px solid var(--indigo)';
+          card.innerHTML = `
+            <div class="img-wrap">
+              <img src="data_images/${item.sample_id}.jpg" alt="${item.sample_id}" loading="lazy" />
+              <span class="rank-badge">#${item.rank}</span>
+              <span class="status-badge" style="background:var(--indigo);color:#fff;">CLIP ${item.clip_score.toFixed(3)}</span>
+            </div>
+            <div class="sample-body">
+              <div class="sample-id">${item.sample_id}</div>
+              <div class="metrics-line">${item.source_name} · cosine=${item.clip_score.toFixed(4)}</div>
+              <div class="sample-note" style="font-size:11.5px;color:var(--muted);">${item.license_ref.split('(')[0].trim()}</div>
+            </div>
+          `;
+          card.querySelector('.img-wrap').addEventListener('click', () => {
+            document.getElementById('modal-tag').textContent = `LIVE SEARCH · HẠNG #${item.rank}`;
+            document.getElementById('modal-title').textContent = item.sample_id;
+            document.getElementById('modal-img').src = `data_images/${item.sample_id}.jpg`;
+            document.getElementById('modal-svg').innerHTML = '';
+            document.getElementById('modal-verified-box').innerHTML = `<span class="score-pill" style="background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;">Truy vấn: "${data.query}"</span>`;
+            document.getElementById('modal-note').textContent = 'Kết quả tìm kiếm trực tiếp bằng OpenCLIP ViT-B-32 trên toàn kho 800 ảnh.';
+            document.getElementById('modal-scores').innerHTML = `OpenCLIP cosine similarity: <strong>${item.clip_score.toFixed(4)}</strong><br/>Thời gian truy vấn: <strong>${data.elapsed_ms} ms</strong>`;
+            document.getElementById('modal-license').innerHTML = `<strong>Nguồn:</strong> ${item.source_name}<br/><strong>Giấy phép:</strong> ${item.license_ref}<br/><strong>URL gốc:</strong> <a href="${item.source_url}" target="_blank" style="color:var(--indigo);">${item.source_url}</a>`;
+            document.getElementById('modal').classList.add('open');
+          });
+          gridEl.appendChild(card);
+        });
+      } catch (err) {
+        statusEl.textContent = `Lỗi: ${err.message}`;
+      }
+    }
+
+    document.getElementById('live-search-btn').addEventListener('click', runLiveSearch);
+    document.getElementById('live-query-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runLiveSearch();
+    });
+    document.getElementById('live-k-select').addEventListener('change', runLiveSearch);
+    document.querySelectorAll('.chip-btn').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('live-query-input').value = chip.dataset.q;
+        runLiveSearch();
+      });
+    });
+
+    document.getElementById('toggle-boxes').addEventListener('change', renderAll);
+    document.getElementById('filter-status').addEventListener('change', renderAll);
+    document.getElementById('btn-reset-labels').addEventListener('click', () => {
+      currentVerified = { ...defaultVerified };
+      renderAll();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('modal').classList.remove('open');
+    });
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') e.target.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+    });
+
+    async function init() {
+      const [resJson, resCsv, resFull] = await Promise.all([
+        fetch('outputs/retrieval_results.json').then(r => r.json()),
+        fetch('evidence/selected.csv').then(r => r.text()),
+        fetch('outputs/full_800_evaluation.json').then(r => r.json()).catch(() => null)
+      ]);
+      retrievalData = resJson;
+      full800Data = resFull;
+      defaultVerified = parseSelectedCsv(resCsv);
+      currentVerified = { ...defaultVerified };
+      renderLicenses();
+      renderAll();
+      renderFull800();
+    }
+
+    init().catch(err => {
+      document.body.innerHTML = `<div style="padding:40px;font-family:sans-serif;color:#be123c;">
+        <h2>Không tải được dữ liệu demo</h2>
+        <p>Hãy chạy lệnh <code>python3 scripts/serve_demo.py</code> rồi mở <code>http://127.0.0.1:8765/demo_ui.html</code>.</p>
+        <pre>${err}</pre>
+      </div>`;
+    });
+  </script>
+</body>
+</html>
